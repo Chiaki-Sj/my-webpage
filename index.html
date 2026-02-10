@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Floating Note</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 90%;
+            max-width: 400px;
+        }
+        h1 { color: #334e68; text-align: center; }
+        .input-group { display: flex; gap: 10px; margin-bottom: 20px; }
+        input {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #d9e2ec;
+            border-radius: 5px;
+            outline: none;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #627d98;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover { background-color: #486581; }
+        ul { list-style: none; padding: 0; }
+        li {
+            background: #f9fafb;
+            padding: 10px;
+            margin-bottom: 8px;
+            border-left: 5px solid #627d98;
+            border-radius: 3px;
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Floating Note</h1>
+        <div class="input-group">
+            <input type="text" id="noteInput" placeholder="メモを入力...">
+            <button onclick="addNote()">追加</button>
+        </div>
+        <ul id="noteList"></ul>
+    </div>
+
+    <script>
+        function addNote() {
+            const input = document.getElementById('noteInput');
+            const list = document.getElementById('noteList');
+            if (input.value.trim() !== "") {
+                const li = document.createElement('li');
+                li.textContent = input.value;
+                list.appendChild(li);
+                input.value = "";
+            }
+        }
+    </script>
+</body>
+</html>
